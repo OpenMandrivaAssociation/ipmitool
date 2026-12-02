@@ -1,0 +1,15 @@
+AM_CONDITIONAL(DOWNLOAD) was only invoked when curl or wget existed, so
+configure aborted on an offline build. Always define the conditional.
+diff -up ipmitool-IPMITOOL_1_8_19/configure.ac.download ipmitool-IPMITOOL_1_8_19/configure.ac
+--- ipmitool-IPMITOOL_1_8_19/configure.ac.download
++++ ipmitool-IPMITOOL_1_8_19/configure.ac
+@@ -59,7 +59,8 @@ fi
+ if test "x$WGET" = "x"; then
+ 	if test "x$CURL" = "x"; then
+ 		AC_MSG_WARN([** Neither wget nor curl could be found.])
+-		AC_MSG_WARN([** IANA PEN database will not be installed by `make install` !])
++		AC_MSG_WARN([** IANA PEN database will not be installed by `make install` !])
++		AM_CONDITIONAL([DOWNLOAD], [false])
+ 	else
+ 		DOWNLOAD="$CURL --location --progress-bar"
+ 		AM_CONDITIONAL([DOWNLOAD], [true])

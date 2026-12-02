@@ -8,6 +8,7 @@ License:	GPLv2
 Group:		System/Kernel and hardware
 Url:		https://github.com/ipmitool/ipmitool
 Source0:	https://github.com/ipmitool/ipmitool/archive/refs/tags/IPMITOOL_%{uversion}.tar.gz
+Patch0:		ipmitool-1.8.19-download-conditional.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
