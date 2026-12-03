@@ -59,7 +59,10 @@ rm -rf %{buildroot}%{_docdir}/%{name}
 %files
 %doc README AUTHORS COPYING ChangeLog
 %{_bindir}/*
+# sbindir is bindir on this distribution, so a second glob lists the same files.
+%if "%{_sbindir}" != "%{_bindir}"
 %{_sbindir}/*
+%endif
 %{_mandir}/man1/*
 %{_mandir}/man8/*
 %{_datadir}/ipmitool
