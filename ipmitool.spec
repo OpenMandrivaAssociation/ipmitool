@@ -1,4 +1,7 @@
 %define uversion %(echo %{version} | sed -e 's,\\.,_,g')
+# The LTO configure rewrite drops "sed -n" from libtool's symbol pipe,
+# and the shared library is never written. This also leaves -flto off.
+%define _disable_lto 1
 
 Summary:	Utility for interfacing with IPMI devices
 Name:		ipmitool
